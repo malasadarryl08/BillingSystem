@@ -52,7 +52,12 @@
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(133, 25);
             lblTitle.TabIndex = 0;
+
             lblTitle.Text = "Customer List - A.N. + D.M.";
+            lblTitle.Click += lblTitle_Click;
+
+            
+
             // 
             // dataGridView1
             // 
@@ -151,12 +156,11 @@
             Name = "CustomerListForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Billing System - Customer List";
+            Load += CustomerListForm_Load;
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
-
-       
 
         #endregion
 
@@ -169,7 +173,7 @@
         private DataGridViewTextBoxColumn Email;
         private DataGridViewTextBoxColumn Balance;
         private Button btnAdd;
-        private Button btnDelete;   
+        private Button btnDelete;
         private Button btnLogout;
         private TextBox txtSearch;
         private Button btnSearch;
