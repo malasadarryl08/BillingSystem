@@ -9,6 +9,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using BillingSystem.Utils;
 
 namespace BillingSystem
 {
@@ -209,6 +210,10 @@ namespace BillingSystem
                               "Saved", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                             ClearFields();
+                            AuditLogger.Log("ADD_CUSTOMER",
+    $"New customer '{txtFullName.Text.Trim()}' added by {AppSession.CurrentUsername}.");
+
+
                         }
                     }
                 }
@@ -257,6 +262,10 @@ namespace BillingSystem
 
                             // Close the form — CustomerListForm will refresh on close
                             this.Close();
+                            AuditLogger.Log("EDIT_CUSTOMER",
+    $"Customer ID {_editCustomerId} updated by {AppSession.CurrentUsername}.");
+
+
                         }
                         else
                         {
@@ -273,9 +282,9 @@ namespace BillingSystem
             }
         }
 
+        private void CustomerListForm_Load(object sender, EventArgs e)
+        {
 
-
-
-
+        }
     }
 }
