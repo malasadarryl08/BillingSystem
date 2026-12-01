@@ -521,8 +521,17 @@ namespace BillingSystem
         private void btnLogout_Click(object sender, EventArgs e)
         {
             AuditLogger.Log("LOGOUT",
-         $"{AppSession.CurrentFullName} ({AppSession.CurrentRole}) logged out.");
+                $"{AppSession.CurrentFullName} ({AppSession.CurrentRole}) logged out.");
+
             AppSession.Clear();
+
+            Form loginForm = Application.OpenForms["LoginForm"];
+
+            if (loginForm != null)
+            {
+                loginForm.Show();
+            }
+
             this.Close();
         }
 
@@ -651,7 +660,7 @@ namespace BillingSystem
             dgvCustomers.AlternatingRowsDefaultCellStyle.BackColor = AppTheme.GridRowAlt;
         }
 
-            private void dgvCustomers_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        private void dgvCustomers_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
         {
             if (e.RowIndex < 0) return; // Skip header
 
@@ -670,7 +679,30 @@ namespace BillingSystem
                 e.CellStyle.BackColor = AppTheme.ActiveRowColor;
             }
         }
-    
+
+        private void btnChangePassword_Click(object sender, EventArgs e)
+        {
+            frmChangePassword changePasswordForm = new frmChangePassword();
+            changePasswordForm.ShowDialog(this);
+        }
+
+        private void btnViewBilling_Click(object sender, EventArgs e)
+        {
+            if (dgvCustomers.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Please select a customer first.",
+                    "View Billing",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                return;
+            }
+
+            int customerID = Convert.ToInt32(
+                dgvCustomers.SelectedRows[0].Cells["CustomerID"].Value);
+
+            frmBillingHistory billingForm = new frmBillingHistory(customerID);
+            billingForm.ShowDialog(this);
+        }
     }
 }
 

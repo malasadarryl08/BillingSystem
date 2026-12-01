@@ -9,6 +9,28 @@ namespace BillingSystem
         public LoginForm()
         {
             InitializeComponent();
+            TestDatabaseConnection();
+        }
+        private void TestDatabaseConnection()
+        {
+            try
+            {
+                using (var connection = DatabaseConnection.GetConnection())
+                {
+                    connection.Open();
+
+                    MessageBox.Show(
+                        "Successfully connected to billingdb!",
+                        "Database Connection",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information
+                    );
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Connection failed: " + ex.Message);
+            }
         }
 
         private void LoginForm_Load(object sender, EventArgs e)
